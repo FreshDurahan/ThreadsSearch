@@ -4,10 +4,16 @@
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>e3dabb37-4456-4e4c-90a8-e87118c7c551</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\Styles\Site.css" />
+    <None Include="wwwroot\Styles\Threads.css" />
   </ItemGroup>
 
 </Project>

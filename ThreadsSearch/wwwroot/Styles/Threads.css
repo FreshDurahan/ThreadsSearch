@@ -1,0 +1,13 @@
+﻿.threadsButton {
+    align-self: center;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    border: 1px solid rgba(243, 245, 247, 0.15);
+    border-radius: 6px;
+    padding: 1rem;
+}
+
+a.threadsButton:visited {
+    color: rgb(243, 245, 247) !important;
+}

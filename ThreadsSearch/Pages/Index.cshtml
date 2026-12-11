@@ -1,0 +1,54 @@
+﻿@page
+@model ThreadsSearch.Pages.IndexModel
+@{
+    ViewData["Title"] = "Threads Suche";
+}
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/Styles/Site.css" />
+    <link rel="stylesheet" href="~/Styles/Threads.css" />
+</head>
+<body>
+    <h1>Einträge durchsuchen</h1>
+
+    <!-- Suchformular (sendet per GET an dieselbe Seite) -->
+    <form method="get" class="search-box">
+        <input type="text" name="SearchTerm" value="@Model.SearchTerm" placeholder="Suchbegriff eingeben..." />
+        <button class="threadsButton" type="submit">Suchen</button>
+        <input type="checkbox" id="IncludeReplies" name="IncludeReplies" value="true" checked="@Model.IncludeReplies" />
+        <label for="IncludeReplies">Antworten einbeziehen</label>
+        @if (!string.IsNullOrEmpty(Model.SearchTerm))
+        {
+            <a class="threadsButton" href="/" style="align-self: center;">Zurücksetzen</a>
+        }
+    </form>
+
+    @{
+        if (Model.SearchResults != null)
+        {
+            <p>@Model.SearchResults.Count Ergebnisse gefunden</p>
+
+            <!-- Ausgabe der Daten -->
+            @foreach (var item in Model.SearchResults)
+            {
+                <div class="card">
+                    <p>@item.Timestamp</p>
+                    <p>@item.Text</p>
+                    <a class="permaLink threadsButton" href="@item.Permalink" target="_blank">Permalink</a>
+            @{
+                            if(item.IsReply.GetValueOrDefault())
+                            {
+                                <p class="information">Antwort</p>
+                            }
+                    }
+                </div>
+            }
+        }
+    }
+   
+</body>
+</html>

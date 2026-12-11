@@ -1,0 +1,39 @@
+﻿body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background-color: rgb(16, 16, 16);     
+    color: rgb(243, 245, 247);
+    max-width: 800px;
+    font-size: 15px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+a.permaLink {
+    text-decoration: none;
+    color: rgb(243, 245, 247);
+}
+
+
+.search-box {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 0.5rem;
+    font-size: 1rem;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+}
+
+.card {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+}
